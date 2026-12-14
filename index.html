@@ -63,6 +63,15 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;f
 .par{font-size:.8rem;color:#6d5a4d;margin:2px 0 8px}
 .and{letter-spacing:.3em;font-size:1.1rem;margin:4px 0}
 .cue{margin-top:30px;font-size:.7rem;letter-spacing:.3em;color:var(--copper);animation:pulse 2.4s ease-in-out infinite}
+.pt{position:absolute;top:0;z-index:1;pointer-events:none;opacity:0;will-change:transform}
+body.open .pt{animation:pfall var(--t,10s) linear var(--dl,0s) infinite}
+@keyframes pfall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}8%{opacity:.72}90%{opacity:.68}100%{transform:translate3d(var(--dx,40px),calc(100svh + 40px),0) rotate(var(--r,360deg));opacity:0}}
+.pt i{display:block;width:var(--s,14px);height:calc(var(--s,14px)*1.35);border-radius:80% 0 80% 0;box-shadow:inset -2px -2px 3px rgba(150,60,10,.25);animation:psway var(--w,3s) ease-in-out infinite alternate}
+.pt i.fw{border-radius:0;box-shadow:none;height:var(--s,14px);animation-name:fsway;filter:drop-shadow(0 1px 1px rgba(90,35,0,.18))}
+.pt i.fw svg,.pt i.rp svg{display:block}
+.pt i.rp{border-radius:0;box-shadow:none;height:calc(var(--s,14px)*1.06);filter:drop-shadow(0 1px 1px rgba(150,40,70,.2))}
+@keyframes fsway{from{transform:translateX(-10px) rotate(-25deg) scaleY(.82)}to{transform:translateX(10px) rotate(25deg) scaleY(1)}}
+@keyframes psway{from{transform:translateX(-14px) rotate(-30deg) scaleX(.55)}to{transform:translateX(14px) rotate(30deg) scaleX(1)}}
 .rise{opacity:0;transform:translateY(18px)}
 body.open .rise{animation:rise 1s var(--d,0s) both}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -134,7 +143,7 @@ body.open #mus{display:block}
 <button id="mus" type="button" aria-label="Toggle music">♪</button>
 <canvas id="cf"></canvas>
 
-<header class="hero">
+<header class="hero" id="hero">
   <div class="leaves l"></div><div class="leaves r"></div>
   <img class="art ll" src="leaf-left.png" alt="" onerror="this.remove()" onload="document.querySelector('.leaves.l').style.display='none'">
   <img class="art lr" src="leaf-left.png" alt="" onerror="this.remove()" onload="document.querySelector('.leaves.r').style.display='none'">
@@ -314,6 +323,26 @@ function kalash(){
 }
 document.querySelectorAll(".leaves").forEach(function(e,i){e.innerHTML=branch("g"+i)});
 $("deco").innerHTML=kalash()+diya(1,0)+agnikund()+diya(2,1)+kalash();
+(function(){
+  var h=document.getElementById("hero");
+  function g(id,a,b){return '<linearGradient id="'+id+'" x1="0" y1="1" x2=".3" y2="0"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'}
+  document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+g("rpA","#f2a0b4","#fbd3dc")+g("rpB","#ec8aa2","#f8bdca")+g("rpC","#f6b6c5","#fee4ea")+g("rpD","#e57b95","#f3aabb")+'</defs></svg>');
+  var P=["rpA","rpB","rpC","rpD","rpA","rpC"];
+  for(var i=0;i<34;i++){
+    var d=document.createElement("div"),e=document.createElement("i"),sx=(.85+Math.random()*.3).toFixed(2),rt=((Math.random()-.5)*20).toFixed(0);
+    d.className="pt";
+    d.style.left=(Math.random()*100)+"%";
+    d.style.setProperty("--s",(11+Math.random()*9)+"px");
+    d.style.setProperty("--t",(10+Math.random()*8)+"s");
+    d.style.setProperty("--dl",(-Math.random()*18)+"s");
+    d.style.setProperty("--dx",((Math.random()-.5)*110)+"px");
+    d.style.setProperty("--r",((Math.random()<.5?-1:1)*(160+Math.random()*240))+"deg");
+    e.style.setProperty("--w",(2.2+Math.random()*2.4)+"s");
+    e.className="rp";
+    e.innerHTML='<svg viewBox="-15 -16 30 32" width="100%" height="100%"><g transform="scale('+sx+' 1) rotate('+rt+')"><path d="M0 14C-5 8 -13 2 -12 -6C-11 -12 -4 -15 0 -11C4 -15 11 -12 12 -6C13 2 5 8 0 14Z" fill="url(#'+P[i%6]+')" stroke="rgba(190,70,100,.25)" stroke-width=".5"/><path d="M0 12V-5M0 8L-5 -2M0 8L5 -2" stroke="rgba(190,70,100,.25)" stroke-width=".6" fill="none"/><ellipse cx="-4" cy="-6" rx="4" ry="2.4" fill="#fff" opacity=".3" transform="rotate(-30 -4 -6)"/></g></svg>';
+    d.appendChild(e);h.appendChild(d);
+  }
+})();
 
 // events
 var EV=[
