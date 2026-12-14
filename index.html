@@ -3,70 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vishal &amp; Ankita – Wedding Invitation</title>
+<title>Vaibhav &amp; Ankita – Wedding Invitation</title>
+<meta name="claude:search" content="A digital wedding invitation page for Vaibhav and Ankita in Nagpur. Guests see the event schedule, venue directions, a countdown to the wedding day and a WhatsApp RSVP button. Light ivory, peach and gold look with marigold garlands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbf5e6; --surface:#fffaf0; --text:#4a1218; --muted:#7a4a4f;
-  --maroon:#6b1423; --gold:#b8862b; --line:#e3cf9f; --btn-text:#fff8e6;
-  --hero:#6b1423; --hero-text:#fbf0d2;
+  --bg:#fffaf0; --surface:#ffffff; --text:#5a2a1e; --muted:#8a5f4f;
+  --maroon:#9b2c3b; --gold:#c8902e; --line:#f0dcae; --btn-text:#ffffff;
   color-scheme: light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#2a0b10; --surface:#3a1018; --text:#f6e9c9; --muted:#d2b88c;
-    --maroon:#8e1d31; --gold:#e0b04f; --line:#6a3b2a; --btn-text:#fff8e6;
-    --hero:#3a0e16; --hero-text:#f6e3b0; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#2a0b10; --surface:#3a1018; --text:#f6e9c9; --muted:#d2b88c;
-  --maroon:#8e1d31; --gold:#e0b04f; --line:#6a3b2a; --btn-text:#fff8e6;
-  --hero:#3a0e16; --hero-text:#f6e3b0; color-scheme: dark;
-}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.7;text-align:center}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-weight:400;line-height:1.7;text-align:center}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;margin:0}
-.garland{height:34px;background:
-  radial-gradient(circle at 50% 50%,#f5a623 0 7px,#e8890c 8px 12px,transparent 13px) 0 0/34px 34px repeat-x,
-  radial-gradient(circle at 50% 50%,transparent 0 13px) 0 0/34px 34px;
-  position:relative}
-.garland::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--gold);z-index:-1}
-.hero{background:var(--hero);color:var(--hero-text);padding:56px 20px 64px;position:relative}
+.garland{height:34px;background:radial-gradient(circle at 50% 50%,#ffb937 0 7px,#f39a1a 8px 12px,transparent 13px) 0 0/34px 34px repeat-x}
+.hero{background:linear-gradient(180deg,#fff1cf 0%,#ffe0d0 100%);color:var(--maroon);padding:56px 20px 64px}
 .hero .om{font-size:2rem;color:var(--gold);margin-bottom:6px}
-.hero small{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;opacity:.85}
-.hero h1{font-size:clamp(2.6rem,12vw,5rem);line-height:1.1;margin:18px 0 10px;color:var(--hero-text)}
+.hero small{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+.hero h1{font-size:clamp(2.6rem,12vw,5rem);line-height:1.1;margin:18px 0 10px}
 .hero h1 span{color:var(--gold);font-style:italic;font-weight:500}
-.hero .tag{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-style:italic;margin:6px 0 18px}
-.date{display:inline-block;border:1px solid var(--gold);padding:10px 26px;letter-spacing:.2em;font-size:.95rem;text-transform:uppercase;color:var(--gold)}
+.hero .tag{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-style:italic;margin:6px 0 18px;color:var(--text)}
+.date{display:inline-block;border:1px solid var(--gold);padding:10px 26px;letter-spacing:.2em;font-size:.95rem;text-transform:uppercase;color:var(--maroon);background:rgba(255,255,255,.6)}
 section{padding:56px 20px;max-width:640px;margin:0 auto}
 h2{font-size:2.2rem;color:var(--maroon);margin-bottom:6px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--gold)}}
-:root[data-theme="dark"] h2{color:var(--gold)}
 .divider{color:var(--gold);letter-spacing:.5em;margin:0 0 20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 20px;box-shadow:0 6px 20px rgba(107,20,35,.08)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 20px;box-shadow:0 6px 20px rgba(200,144,46,.15)}
 .card+.card{margin-top:16px}
+.card h3{font-size:1.7rem;color:var(--maroon)}
+.card p{margin:6px 0;color:var(--muted)}
+.card strong{color:var(--text);font-weight:700}
 .fam{margin-top:26px;display:grid;gap:14px}
 .fam p{margin:0}
 .fam b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--gold)}
-.card h3{font-size:1.7rem;color:var(--maroon)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card h3{color:var(--gold)}}
-:root[data-theme="dark"] .card h3{color:var(--gold)}
-.card p{margin:6px 0;color:var(--muted)}
-.card strong{color:var(--text);font-weight:700}
 .btn{display:inline-block;margin-top:18px;background:var(--maroon);color:var(--btn-text);text-decoration:none;padding:13px 30px;border-radius:999px;font-weight:700;letter-spacing:.06em;border:1px solid var(--gold)}
 .btn:active{transform:scale(.97)}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .count div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 4px}
 .count b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.2rem;color:var(--maroon);line-height:1}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .count b{color:var(--gold)}}
-:root[data-theme="dark"] .count b{color:var(--gold)}
 .count span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 footer{padding:30px 20px 40px;color:var(--muted);font-size:.9rem}
 .fade{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
@@ -79,7 +57,7 @@ footer{padding:30px 20px 40px;color:var(--muted);font-size:.9rem}
 <header class="hero">
   <div class="om">❁</div>
   <small class="fade">Together with their families</small>
-  <h1 class="fade">Vishal <span>&amp;</span> Ankita</h1>
+  <h1 class="fade">Vaibhav <span>&amp;</span> Ankita</h1>
   <p class="tag fade">We’re getting married</p>
   <div class="date fade">28 February 2027</div>
 </header>
@@ -91,7 +69,7 @@ footer{padding:30px 20px 40px;color:var(--muted);font-size:.9rem}
   <p>Two hearts, two families, one beautiful beginning. We would be honoured to have you with us as we celebrate our wedding. Your presence and blessings will make our special day truly complete.</p>
   <div class="fam">
     <p><b>Ankita</b>Daughter of Mrs Meena Ghanysham Lanjewar</p>
-    <p><b>Vishal</b>Son of Sangita Shyamrao Raut</p>
+    <p><b>Vaibhav</b>Son of Mrs Sangita Shyamrao Raut</p>
   </div>
 </section>
 
@@ -99,15 +77,9 @@ footer{padding:30px 20px 40px;color:var(--muted);font-size:.9rem}
   <h2>Celebrations</h2>
   <div class="divider">✦ ✦ ✦</div>
   <div class="card">
-    <h3>Mandap Poojan</h3>
-    <p><strong>Friday, 26 February 2027</strong></p>
-    <p>Time to be shared</p>
-  </div>
-  <div class="card">
-    <h3>Haldi</h3>
+    <h3>Mandap Poojan &amp; Haldi</h3>
     <p><strong>Saturday, 27 February 2027</strong></p>
     <p>2:00 PM</p>
-    <p>Patel Lawn</p>
   </div>
   <div class="card">
     <h3>Wedding Ceremony</h3>
@@ -154,13 +126,13 @@ footer{padding:30px 20px 40px;color:var(--muted);font-size:.9rem}
 </section>
 
 <div class="garland" aria-hidden="true"></div>
-<footer>With love, Vishal &amp; Ankita and families</footer>
+<footer>With love, Vaibhav &amp; Ankita and families</footer>
 
 <script>
 // Add the WhatsApp number with country code, digits only (e.g. "919876543210").
 // Leave empty to let guests pick the contact themselves.
 var PHONE = "";
-var msg = encodeURIComponent("Hi! I'd love to attend Vishal & Ankita's wedding. Please confirm my RSVP.");
+var msg = encodeURIComponent("Hi! I'd love to attend Vaibhav & Ankita's wedding. Please confirm my RSVP.");
 document.getElementById("rsvp").href = "https://wa.me/" + PHONE + "?text=" + msg;
 
 var target = new Date(2027, 1, 28, 0, 0, 0).getTime();
